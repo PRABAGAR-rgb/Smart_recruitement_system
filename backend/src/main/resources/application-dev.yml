@@ -1,0 +1,12 @@
+spring:
+  config:
+    import: optional:file:.env[.properties],optional:file:backend/.env[.properties],optional:file:../.env[.properties]
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+
+# noinspection YAMLUnknownProperty
+app:
+  jwt:
+    secret: ${APP_JWT_SECRET:dev-only-jwt-secret-at-least-32-characters-2026}

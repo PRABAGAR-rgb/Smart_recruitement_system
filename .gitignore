@@ -1,0 +1,36 @@
+# Environment & secrets
+.env
+.env.*
+*.env
+!.env.example
+!**/*.env.example
+backend/application.yml
+backend/application-*.yml
+backend/src/main/resources/application-local.yml
+
+# Backups & dumps
+backups/
+*.sql.gz
+*.dump
+
+# Java / Maven
+backend/target/
+*.class
+*.jar
+*.war
+*.log
+
+# Uploaded resumes (runtime files)
+backend/uploads/
+
+# Node / React
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+
+# IDEs & OS
+.idea/
+*.iml
+.vscode/
+.DS_Store
+Thumbs.db

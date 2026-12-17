@@ -1,0 +1,16 @@
+package com.ats.recruitment.entity;
+
+public enum NotificationType {
+    APPLICATION_STATUS,
+    INTERVIEW_SCHEDULED,
+    INTERVIEW_UPDATED,
+    INTERVIEW_CANCELLED,
+    NEW_APPLICATION,
+    OFFER_SENT,
+    OFFER_ACCEPTED,
+    OFFER_DECLINED,
+    OFFER_WITHDRAWN,
+    OFFER_EXPIRED,
+    ONBOARDING_CREATED,
+    SYSTEM
+}

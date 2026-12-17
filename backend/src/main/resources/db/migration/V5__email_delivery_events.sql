@@ -1,0 +1,22 @@
+CREATE TABLE IF NOT EXISTS email_delivery_events (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    application_id BIGINT NULL,
+    history_id BIGINT NULL,
+    recipient_email VARCHAR(160) NOT NULL,
+    subject VARCHAR(255) NOT NULL,
+    provider_name VARCHAR(60) NOT NULL,
+    provider_host VARCHAR(160) NULL,
+    provider_message_id VARCHAR(255) NULL,
+    dedupe_key VARCHAR(160) NULL,
+    status VARCHAR(40) NOT NULL,
+    diagnostic_code VARCHAR(80) NULL,
+    diagnostic_message VARCHAR(500) NULL,
+    provider_response VARCHAR(500) NULL,
+    last_event_at DATETIME NULL,
+    created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    CONSTRAINT fk_ede_application FOREIGN KEY (application_id) REFERENCES applications(id) ON DELETE CASCADE,
+    INDEX idx_ede_app_created (application_id, created_at DESC),
+    INDEX idx_ede_message_id (provider_message_id),
+    INDEX idx_ede_dedupe (dedupe_key, recipient_email)
+) ENGINE=InnoDB;

@@ -1,0 +1,41 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:smart_ats_test;MODE=MySQL;DB_CLOSE_DELAY=-1;DATABASE_TO_LOWER=TRUE
+    username: sa
+    password:
+    driver-class-name: org.h2.Driver
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    show-sql: false
+  flyway:
+    enabled: false
+
+app:
+  cors:
+    allowed-origins: http://localhost:5173
+  jwt:
+    secret: test-only-jwt-secret-key-must-be-at-least-32-bytes-long
+    expiration-ms: 3600000
+  bootstrap-admin:
+    enabled: false
+    username: ""
+    password: ""
+    role: SUPER_ADMIN
+  upload:
+    dir: target/test-uploads/resumes
+    max-size-bytes: 1048576
+  mail:
+    enabled: false
+    from: no-reply@talentpulse.test
+    from-name: TalentPulse ATS Test
+    frontend-base-url: http://localhost:5173
+  pipeline:
+    stages:
+      - APPLIED
+      - SCREENING
+      - SHORTLISTED
+      - INTERVIEW
+      - OFFER
+      - HIRED
+      - REJECTED

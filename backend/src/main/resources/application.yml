@@ -1,0 +1,120 @@
+# yaml-language-server: disable
+
+spring:
+  application:
+    name: smart-recruitment-ats
+  profiles:
+    active: ${SPRING_PROFILES_ACTIVE:dev}
+  datasource:
+    url: ${DB_URL:jdbc:mysql://localhost:3306/smart_ats_db?createDatabaseIfNotExist=true&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC}
+    username: ${DB_USERNAME:root}
+    password: ${DB_PASSWORD:}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        format_sql: true
+  flyway:
+    enabled: true
+    baseline-on-migrate: true
+    baseline-version: "0"
+    locations: classpath:db/migration
+  servlet:
+    multipart:
+      max-file-size: ${APP_UPLOAD_MAX_SIZE:5MB}
+      max-request-size: ${APP_UPLOAD_MAX_REQUEST_SIZE:6MB}
+  mail:
+    host: ${MAIL_HOST:localhost}
+    port: ${MAIL_PORT:587}
+    username: ${MAIL_USERNAME:}
+    password: ${MAIL_PASSWORD:}
+    properties:
+      mail:
+        smtp:
+          auth: ${MAIL_SMTP_AUTH:true}
+          connectiontimeout: ${MAIL_SMTP_CONNECTION_TIMEOUT:10000}
+          timeout: ${MAIL_SMTP_TIMEOUT:10000}
+          writetimeout: ${MAIL_SMTP_WRITE_TIMEOUT:10000}
+          quitwait: false
+          starttls:
+            enable: ${MAIL_SMTP_STARTTLS_ENABLE:true}
+            required: ${MAIL_SMTP_STARTTLS_REQUIRED:true}
+          ssl:
+            protocols: ${MAIL_SMTP_SSL_PROTOCOLS:TLSv1.2 TLSv1.3}
+  task:
+    execution:
+      shutdown:
+        await-termination: true
+        await-termination-period: 10s
+
+server:
+  port: ${SERVER_PORT:8080}
+  shutdown: graceful
+  forward-headers-strategy: framework
+
+spring.web.error.whitelabel.enabled: false
+spring.web.error.include-binding-errors: never
+spring.web.error.include-stacktrace: never
+spring.lifecycle.timeout-per-shutdown-phase: 30s
+
+app:
+  cors:
+    allowed-origins: ${APP_CORS_ALLOWED_ORIGINS:http://localhost:5173,http://127.0.0.1:5173,http://[::1]:5173,http://localhost:5174,http://127.0.0.1:5174,http://localhost:4173,http://127.0.0.1:4173}
+  jwt:
+    secret: ${APP_JWT_SECRET:}
+    expiration-ms: ${APP_JWT_EXPIRATION_MS:86400000}
+  bootstrap-admin:
+    enabled: ${APP_BOOTSTRAP_ADMIN_ENABLED:false}
+    username: ${SMART_ATS_ADMIN_USERNAME:}
+    full-name: ${APP_BOOTSTRAP_ADMIN_NAME:}
+    email: ${APP_BOOTSTRAP_ADMIN_EMAIL:}
+    password: ${SMART_ATS_ADMIN_PASSWORD:${APP_BOOTSTRAP_ADMIN_PASSWORD:}}
+    role: ${SMART_ATS_ADMIN_ROLE:SUPER_ADMIN}
+  upload:
+    dir: ${APP_UPLOAD_DIR:uploads/resumes}
+    max-size-bytes: ${APP_UPLOAD_MAX_SIZE_BYTES:5242880}
+  mail:
+    enabled: ${APP_MAIL_ENABLED:false}
+    provider: ${APP_MAIL_PROVIDER:smtp}
+    from: ${APP_MAIL_FROM:no-reply@talentpulse.local}
+    from-name: ${APP_MAIL_FROM_NAME:TalentPulse ATS}
+    reply-to: ${APP_MAIL_REPLY_TO:}
+    frontend-base-url: ${APP_FRONTEND_BASE_URL:http://localhost:5173}
+    provider-api-url: ${APP_MAIL_PROVIDER_API_URL:https://api.resend.com/emails}
+    provider-api-key: ${APP_MAIL_PROVIDER_API_KEY:}
+    webhook-secret: ${APP_MAIL_WEBHOOK_SECRET:}
+    webhook-tolerance-seconds: ${APP_MAIL_WEBHOOK_TOLERANCE_SECONDS:300}
+  pipeline:
+    stages:
+      - APPLIED
+      - SCREENING
+      - SHORTLISTED
+      - INTERVIEW
+      - OFFER
+      - HIRED
+      - REJECTED
+  onboarding:
+    default-tasks:
+      - title: Welcome & Start Date Confirmation
+        description: Confirm first-day reporting time, work mode logistics, and point of contact.
+        owner-label: Recruiter
+        due-offset-days: 2
+        candidate-visible: true
+      - title: Workstation & Access Provisioning Request
+        description: Request corporate email, engineering tools, and equipment setup before start date.
+        owner-label: Operations / Admin
+        due-offset-days: 5
+        candidate-visible: false
+      - title: Team Introduction & First-Week Schedule
+        description: Share team welcome schedule and onboarding buddy assignment.
+        owner-label: Hiring Team
+        due-offset-days: 7
+        candidate-visible: true
+      - title: Review Role Expectations & Orientation Guide
+        description: Acknowledge non-sensitive pre-start orientation checklist and handbook links.
+        owner-label: Candidate
+        due-offset-days: 7
+        candidate-visible: true
